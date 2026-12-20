@@ -45,6 +45,7 @@
   .section { padding-block: var(--section-y); }
 
   .t-h1 { font-size: var(--fs-h1); line-height: 1; letter-spacing: -0.02em; }
+  .t-hero { font-size: var(--fs-hero); line-height: 1; letter-spacing: -0.025em; }
   .t-h2 { font-size: var(--fs-h2); line-height: 1.05; letter-spacing: -0.02em; }
   .t-h3 { font-family: var(--font-sans); font-size: var(--fs-h3); line-height: 1.25; letter-spacing: -0.02em; font-weight: 500; }
   .t-lead { font-size: var(--fs-lead); line-height: 1.25; font-weight: 300; color: var(--color-body); }

@@ -17,13 +17,10 @@ export default function Home() {
       {/* 1 — One-screen hero: statement, specialisms, page cards */}
       <section className="relative flex min-h-[max(100svh,560px)] flex-col overflow-clip pt-[var(--nav-h)] md:pt-[max(var(--nav-h),calc(22*var(--u)))]" aria-labelledby="hero-title">
         <div className="my-auto flex flex-col items-center px-[var(--margin)] py-6 text-center md:py-[calc(2.4*var(--u))]">
-          <h1 id="hero-title" className="t-h1" data-reveal="lines">
+          <h1 id="hero-title" className="t-hero" data-reveal="lines">
             <span className="md:block">Good marketing gets attention.</span>{' '}
-            <span className="md:block">Great marketing brings business.</span>
+            <span className="text-accent md:block">Great marketing brings business.</span>
           </h1>
-          <p className="t-lead mt-4 max-w-[31em]" data-reveal="fade">
-            Performance marketing, SEO and the tracking that ties them together — for 10+ clients across the GCC, UAE and UK.
-          </p>
           <ul aria-label="Specialisms" className="mt-6 flex flex-wrap items-center justify-center gap-y-3 text-muted md:mt-[calc(4*var(--u))]" data-reveal="fade">
             {profile.specialisms.map((s, i) => (
               <li key={s} className="flex items-center">
