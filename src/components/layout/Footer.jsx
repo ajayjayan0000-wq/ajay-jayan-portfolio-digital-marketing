@@ -7,10 +7,7 @@ export default function Footer() {
   return (
     <footer className="wrap pb-36 text-center">
       <div aria-hidden="true" className="fade-x" />
-      <p className="t-lead mx-auto mt-14 max-w-[36em]">
-        Marketing that is measured. {profile.headline}. Paid ads, SEO, tracking, AI web design, AI video, video editing, design and web.
-      </p>
-      <nav aria-label="Footer" className="mt-8">
+      <nav aria-label="Footer" className="mt-14">
         <ul className="flex flex-wrap justify-center gap-2">
           {[{ to: '/', label: 'Home' }, ...navLinks, { to: '/contact', label: 'Contact' }].map((l) => (
             <li key={l.to}><Link to={l.to} className="chip">{l.label}</Link></li>
