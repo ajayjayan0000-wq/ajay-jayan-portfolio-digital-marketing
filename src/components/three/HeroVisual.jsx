@@ -49,7 +49,7 @@ export default function HeroVisual() {
     <div ref={wrap} aria-hidden="true" className="pointer-events-none absolute inset-0 text-ink">
       {/* Static SVG fallback: a plain image file, so it costs no script work. */}
       <img
-        src="/images/signal-field.svg"
+        src={`${import.meta.env.BASE_URL}images/signal-field.svg`}
         alt=""
         width="1000"
         height="1000"

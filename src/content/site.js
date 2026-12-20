@@ -1,8 +1,8 @@
-// Site-wide settings: routes, SEO copy .
+// Site-wide settings: routes, SEO copy.
 
-// PLACEHOLDER DOMAIN — replace once the domain is confirmed (also in index.html,
-// public/robots.txt and public/sitemap.xml).
-export const SITE_URL = 'https://YOUR-DOMAIN.example'
+// Live address, no trailing slash. The build takes its base path from this, so to move to
+// a custom domain replace it here, in index.html, public/robots.txt and public/sitemap.xml.
+export const SITE_URL = 'https://ajayjayan0000-wq.github.io/ajay-jayan-portfolio-digital-marketing'
 export const SHARE_IMAGE = '/images/og/share.jpg'
 
 const suffix = 'Ajay Jayan | Performance Marketing & Digital Strategy'

@@ -40,29 +40,22 @@ Export the certificate as WebP into `public/images/certificates/` at two widths
 
 ## Before going live — placeholders to replace
 
-- **Domain:** replace `https://YOUR-DOMAIN.example` in `index.html`, `src/content/site.js`,
-  `public/robots.txt` and `public/sitemap.xml`.
 - **Share image:** `public/images/og/share.jpg` (1200 × 630) is a labelled placeholder.
 - **Portrait:** About page shows a `PORTRAIT.JPG` placeholder.
 - **IPCS Global certificate** is a placeholder.
 
 ## Hosting
 
-The site is a single-page app, so every route must fall back to `index.html`.
+Live on GitHub Pages: https://ajayjayan0000-wq.github.io/ajay-jayan-portfolio-digital-marketing/
 
-- **Vercel:** import the folder; `vercel.json` already rewrites routes to `index.html`.
-  Build command `npm run build`, output directory `dist`.
-- **Netlify:** build command `npm run build`, publish directory `dist`.
-  `public/_redirects` already contains the SPA fallback.
-- **GitHub Pages** (if you choose it instead): Pages has no rewrites, so
-  1. copy `dist/index.html` to `dist/404.html` after each build
-     (e.g. add `"postbuild": "node -e \"require('fs').copyFileSync('dist/index.html','dist/404.html')\""`
-     to `package.json`), so a direct visit to `/work` still loads the app;
-  2. if the site is served from a sub-path (`username.github.io/repo/`), set
-     `base: '/repo/'` in `vite.config.js` and pass `basename` to the router in `src/App.jsx`.
-     A custom domain avoids this step.
-  Note: GitHub Pages answers deep links with HTTP 404 status even though the page renders,
-  which is weaker for SEO than Vercel or Netlify.
+- `main` holds the source. The `gh-pages` branch holds the built site (the contents of `dist/`
+  plus an empty `.nojekyll`). To update the site, run `npm run build` and push `dist/` to
+  `gh-pages`.
+- The build writes one HTML file per page, so direct links such as `/work` answer normally,
+  and a `404.html` for everything else.
+- **Moving to a custom domain, Vercel or Netlify:** replace the address above in
+  `src/content/site.js`, `index.html`, `public/robots.txt` and `public/sitemap.xml`. The base
+  path follows automatically. `vercel.json` and `public/_redirects` cover the other two hosts.
 
 ## Contact form
 

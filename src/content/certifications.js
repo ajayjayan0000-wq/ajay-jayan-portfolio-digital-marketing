@@ -1,9 +1,10 @@
 // Certificates. Issue dates only. `image: null` shows a labelled placeholder.
+const BASE = import.meta.env.BASE_URL // '/' on a custom domain, '/repo/' on GitHub Pages
 
 const img = (name, w1, h1, w2, h2) => ({
-  src: `/images/certificates/${name}-${w2}.webp`,
-  srcSet: `/images/certificates/${name}-${w1}.webp ${w1}w, /images/certificates/${name}-${w2}.webp ${w2}w`,
-  thumb: `/images/certificates/${name}-${w1}.webp`,
+  src: `${BASE}images/certificates/${name}-${w2}.webp`,
+  srcSet: `${BASE}images/certificates/${name}-${w1}.webp ${w1}w, ${BASE}images/certificates/${name}-${w2}.webp ${w2}w`,
+  thumb: `${BASE}images/certificates/${name}-${w1}.webp`,
   width: w2,
   height: h2,
   thumbWidth: w1,

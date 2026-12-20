@@ -1,6 +1,9 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { SITE_URL, seo } from './src/content/site.js'
+
+const BASE = new URL(SITE_URL).pathname.replace(/\/?$/, '/')
 
 /**
  * Route preload: lazy route chunks are normally discovered only after the main bundle
@@ -30,15 +33,43 @@ function routePreload() {
       }
       const html = bundle['index.html']
       if (!html) return
-      const script = `<script>(function(){var m=${JSON.stringify(map)},p=location.pathname.replace(/\\/+$/,'')||'/',l=m[p]||m['*'];l&&l.forEach(function(f){var e=document.createElement('link');e.rel='modulepreload';e.crossOrigin='';e.href='/'+f;document.head.appendChild(e)})})()</script>`
+      const script = `<script>(function(){var m=${JSON.stringify(map)},p='/'+location.pathname.slice(${BASE.length}).replace(/\\/+$/,''),l=m[p]||m['*'];l&&l.forEach(function(f){var e=document.createElement('link');e.rel='modulepreload';e.crossOrigin='';e.href='${BASE}'+f;document.head.appendChild(e)})})()</script>`
       html.source = String(html.source).replace('<script type="module"', script + '\n    <script type="module"')
+    },
+  }
+}
+
+/**
+ * One HTML file per route (about.html, work.html …) with its own title, description and
+ * canonical link, plus 404.html. Static hosts such as GitHub Pages have no rewrites, so this
+ * is what makes direct links answer normally.
+ */
+function routePages() {
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+  const page = (html, { title, description }, path) => html
+    .replace(/<title>.*?<\/title>/, () => `<title>${esc(title)}</title>`)
+    .replace(/(<meta (?:name|property)="(?:og:|twitter:)title" content=")[^"]*/g, (_, a) => a + esc(title))
+    .replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*/g, (_, a) => a + esc(description))
+    .replace(/(<link rel="canonical" href="|<meta property="og:url" content=")[^"]*/g, (_, a) => a + SITE_URL + path)
+  return {
+    name: 'route-pages',
+    apply: 'build',
+    enforce: 'post',
+    generateBundle(_, bundle) {
+      const html = bundle['index.html'] && String(bundle['index.html'].source)
+      if (!html) return
+      const emit = (fileName, source) => this.emitFile({ type: 'asset', fileName, source })
+      for (const r of ['about', 'expertise', 'work', 'certifications', 'contact']) emit(`${r}.html`, page(html, seo[r], `/${r}`))
+      emit('experience.html', page(html, seo.about, '/about')) // old address; the app redirects it
+      emit('404.html', page(html, seo.notFound, '/'))
     },
   }
 }
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), routePreload()],
+  base: BASE,
+  plugins: [react(), tailwindcss(), routePreload(), routePages()],
   build: {
     rollupOptions: {
       output: {

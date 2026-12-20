@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# PLACEHOLDER DOMAIN — replace once the domain is confirmed.
-Sitemap: https://YOUR-DOMAIN.example/sitemap.xml
+Sitemap: https://ajayjayan0000-wq.github.io/ajay-jayan-portfolio-digital-marketing/sitemap.xml
