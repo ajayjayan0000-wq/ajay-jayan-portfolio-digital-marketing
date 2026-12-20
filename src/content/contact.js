@@ -4,8 +4,8 @@ export const contact = {
   email: 'ajayjayan0000@gmail.com',
   whatsapp: `https://wa.me/917561013626?text=${encodeURIComponent('Hi Ajay, I found you through your portfolio website.')}`,
   whatsappLabel: '+91 75610 13626',
-  linkedin: 'https://www.linkedin.com/in/ajayjayan',
-  linkedinLabel: 'linkedin.com/in/ajayjayan',
+  linkedin: 'https://www.linkedin.com/in/ajay-jayan-jude',
+  linkedinLabel: 'linkedin.com/in/ajay-jayan-jude',
   paths: [
     {
       key: 'recruiter',
