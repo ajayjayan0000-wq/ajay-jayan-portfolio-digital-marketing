@@ -81,7 +81,6 @@ export default function Work() {
       <PageHero
         id="work-title"
         title="Our work."
-        lead="Every client below is a performance marketing client. Ceramic Pro Bahrain and Autokraft UAE are SEO clients too. More clients and case-study detail are being added."
       >
         {/* Client index */}
         <nav aria-label="Client index" className="mt-9" data-reveal="fade">
