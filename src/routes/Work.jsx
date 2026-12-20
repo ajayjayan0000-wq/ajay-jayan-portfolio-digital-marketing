@@ -134,7 +134,7 @@ export default function Work() {
         <div className="mx-auto mt-12 max-w-[96rem]">
           <Gallery label="Videos made with AI" caption="Select a reel to play it with sound." full>
             {aiVideos.map((v) => (
-              <li key={v.src} className="w-[min(70vw,18rem)] shrink-0 snap-start lg:w-0 lg:min-w-0 lg:flex-1">
+              <li key={v.src} className="w-[min(70vw,18rem)] shrink-0 snap-start xl:w-0 xl:min-w-0 xl:flex-1">
                 <VideoTile src={v.src} poster={v.poster} alt={v.alt} width={v.width} height={v.height} className="rounded-[24px]" />
                 <p className="t-label mt-4">{v.topic}</p>
                 <h3 className="t-h3 mt-1">{v.title}</h3>
