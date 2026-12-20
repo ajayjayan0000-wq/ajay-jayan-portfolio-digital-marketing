@@ -1,0 +1,40 @@
+/* ---------------- Tokens: change the palette here ---------------- */
+@theme {
+  --color-ink: #000000;
+  --color-body: #343a40;
+  --color-muted: #5f6871;
+  --color-paper: #fdfefd;
+  --color-paper-2: #f6f6f7;
+  --color-green: #2bff06;
+  --color-danger: #b3261e;
+
+  --color-card-blue: #5c8bd7;
+  --color-card-red: #d1757d;
+  --color-card-purple: #c087ea;
+  --color-card-green: #79dc75;
+  --color-card-yellow: #e5c442;
+  --color-card-pale: #e2eaf4;
+
+  --font-sans: "Outfit", "Outfit Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Funnel Display", "Funnel Display Fallback", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --line: rgb(0 0 0 / 0.1);
+  --card-text: #000000; /* labels on the coloured cards; white fails WCAG contrast on them */
+
+  /* The one-screen layouts scale with the window: 1u = 1% of its height, capped by width. */
+  --u: min(1svh, 0.625vw);
+
+  --margin: 20px;
+  --gutter: 16px;
+  --nav-h: 96px;
+  --fs-h1: clamp(2.125rem, calc(8 * var(--u)), 6rem);
+  --fs-h2: clamp(1.875rem, 1.4rem + 2vw, 3.25rem);
+  --fs-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --fs-lead: clamp(1.0625rem, calc(2.67 * var(--u)), 1.75rem);
+  --section-y: clamp(4.5rem, 2.5rem + 7vw, 9rem);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 768px) { :root { --margin: 40px; --gutter: 24px; --nav-h: 112px; } }
+@media (min-width: 1200px) { :root { --margin: 5.8vw; } }

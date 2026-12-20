@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+/* ------------------------------------------------------------------
+   Fonts — self-hosted (SIL Open Font License, from Google Fonts), swap.
+   Funnel Display: headings. Outfit: everything else.
+   Size-matched Arial fallbacks keep text the same size before and after
+   the web fonts arrive, so nothing shifts (CLS) when they swap in.
+------------------------------------------------------------------- */
+@font-face { font-family: "Funnel Display"; font-style: normal; font-weight: 300 800; font-display: swap; src: url("/fonts/funnel-display-latin.woff2") format("woff2"); }
+@font-face { font-family: "Outfit"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/outfit-latin.woff2") format("woff2"); }
+@font-face { font-family: "Funnel Display Fallback"; src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
+  size-adjust: 105.92%; ascent-override: 94.41%; descent-override: 23.6%; line-gap-override: 0%; }
+@font-face { font-family: "Outfit Fallback"; src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
+  size-adjust: 99.27%; ascent-override: 100.74%; descent-override: 26.19%; line-gap-override: 0%; }
+
+/* ---------------- Base ---------------- */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: calc(var(--nav-h) + 16px);
+  }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: clip; }
+  html, body { overflow-x: clip; }
+  body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.5; }
+  ::selection { background: var(--color-green); color: #000; }
+  img, video, svg { display: block; max-width: 100%; }
+  img, video { height: auto; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
+  p { margin: 0; text-wrap: pretty; }
+  ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+}
+
+@layer components {
+  .wrap { width: 100%; padding-inline: var(--margin); margin-inline: auto; max-width: 2200px; }
+  .section { padding-block: var(--section-y); }
+
+  .t-h1 { font-size: var(--fs-h1); line-height: 1; letter-spacing: -0.02em; }
+  .t-h2 { font-size: var(--fs-h2); line-height: 1.05; letter-spacing: -0.02em; }
+  .t-h3 { font-family: var(--font-sans); font-size: var(--fs-h3); line-height: 1.25; letter-spacing: -0.02em; font-weight: 500; }
+  .t-lead { font-size: var(--fs-lead); line-height: 1.25; font-weight: 300; color: var(--color-body); }
+  .t-body { font-weight: 300; color: var(--color-body); }
+  .t-label { font-size: 1rem; color: var(--color-muted); }
+
+  .chip { display: inline-flex; align-items: center; min-height: 35px; padding: 6px 15px; border-radius: 40px; background: var(--color-paper-2); color: var(--color-body); font-size: 0.9rem; font-weight: 500; white-space: nowrap; }
+  a.chip { transition: background-color 0.2s, color 0.2s; }
+  a.chip:hover, a.chip[aria-current] { background: var(--color-ink); color: #fff; }
+
+  .panel { background: var(--color-paper-2); border-radius: 24px; }
+
+  /* Hairlines that fade out at both ends */
+  .fade-x { background: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.16), transparent); height: 1px; }
+  .fade-y { background: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.22), transparent); width: 1px; }
+
+  .link-u { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size 0.4s var(--ease-out); padding-bottom: 2px; }
+  .link-u:hover { background-size: 0% 1px; background-position: 100% 100%; }
+
+  .skip-link { position: absolute; left: var(--margin); top: -100px; z-index: 100; background: var(--color-ink); color: #fff; padding: 12px 20px; border-radius: 40px; }
+  .skip-link:focus { top: 12px; }
+
+  /* Marquee */
+  .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+  .marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  .ph { background-color: #ececee; background-image: repeating-linear-gradient(135deg, rgb(0 0 0 / 0.05) 0 1px, transparent 1px 12px); }
+
+  /* ---------------- Card deck (Home) ----------------
+     Desktop: five cards fanned around a point far below the screen.
+     Phone: a swipeable deck with the active card upright in the middle. */
+  .deck { position: relative; margin-top: auto; height: calc(36 * var(--u)); }
+  .deck-slot {
+    position: absolute; left: 50%; top: 0; width: calc(31.1 * var(--u)); aspect-ratio: 252 / 341;
+    margin-left: calc(-15.55 * var(--u)); border-radius: calc(2.67 * var(--u));
+    transform-origin: 50% calc(246 * var(--u)); transform: rotate(calc(var(--fan) * 6.65deg));
+  }
+  .deck-card {
+    position: relative; display: flex; height: 100%; flex-direction: column; justify-content: space-between; overflow: hidden;
+    padding: calc(4 * var(--u)) calc(3.6 * var(--u)) calc(3 * var(--u)); border-radius: inherit; color: var(--card-text);
+    font-size: calc(2.67 * var(--u)); font-weight: 500; line-height: 1.3; letter-spacing: -0.03em; transition: translate 0.3s ease-out;
+  }
+  .deck-card::after {
+    content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity 0.3s ease-out, background-position 0.8s var(--ease-out);
+    background: linear-gradient(115deg, transparent 25%, rgb(255 255 255 / 0.42) 48%, transparent 72%) 120% 0 / 220% 100% no-repeat;
+  }
+  .deck-slot:hover .deck-card, .deck-slot:focus-visible .deck-card { translate: 0 calc(-1.4 * var(--u)); }
+  .deck-slot:hover .deck-card::after, .deck-slot:focus-visible .deck-card::after { opacity: 1; background-position: 30% 0; }
+
+  @media (max-width: 767px) {
+    .deck { height: 310px; touch-action: pan-y; }
+    .deck-slot {
+      width: min(58vw, 250px); margin-left: calc(min(58vw, 250px) / -2); border-radius: 20px; transform-origin: 50% 50%;
+      transform: translate(calc(var(--pos) * 100%), calc(var(--dist) * 9%)) rotate(calc(var(--pos) * 15deg));
+      transition: transform 0.5s var(--ease-out), opacity 0.3s;
+    }
+    .deck-slot[data-far] { opacity: 0; }
+    .deck-blank { display: none; }
+    .deck-card { padding: 32px 28px 24px; font-size: 1.125rem; }
+  }
+}
+
+/* Reveal masks for SplitText lines */
+.line-mask { overflow: clip; padding-bottom: 0.16em; margin-bottom: -0.16em; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
+  .marquee-dup { display: none; }
+  .marquee { mask-image: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
