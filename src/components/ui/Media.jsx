@@ -21,13 +21,18 @@ export function Img({ src, srcSet, sizes = '(min-width: 768px) 40vw, 90vw', alt,
   )
 }
 
+/** Only one video plays at a time, so their sound never overlaps. */
+const pauseOthers = (e) => {
+  document.querySelectorAll('video').forEach((v) => { if (v !== e.currentTarget) v.pause() })
+}
+
 /** Click-to-play video: a lazy cover image until the visitor presses play. */
 export function VideoTile({ src, poster, alt, width, height, className = '' }) {
   const [playing, setPlaying] = useState(false)
   return (
     <figure className={`relative overflow-hidden bg-ink ${className}`} style={{ aspectRatio: `${width}/${height}` }}>
       {playing ? (
-        <video ref={(el) => el?.focus()} src={src} poster={poster} width={width} height={height} autoPlay playsInline controls aria-label={alt} className="h-full w-full object-cover" />
+        <video ref={(el) => el?.focus()} src={src} poster={poster} width={width} height={height} autoPlay playsInline controls onPlay={pauseOthers} aria-label={alt} className="h-full w-full object-cover" />
       ) : (
         <img src={poster} alt="" width={width} height={height} loading="lazy" decoding="async" className="h-full w-full object-cover" />
       )}

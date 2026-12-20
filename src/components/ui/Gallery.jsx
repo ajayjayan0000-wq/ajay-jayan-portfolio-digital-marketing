@@ -5,8 +5,9 @@ import { prefersReducedMotion } from '../../lib/motion'
 /**
  * Sideways gallery: swipe on touch, drag with a mouse, arrow buttons for everyone.
  * Vertical wheel and touch movement is left alone, so the page keeps scrolling.
+ * `full`: a row across the whole page, with equal side margins and items aligned to the top.
  */
-export default function Gallery({ label, caption, children }) {
+export default function Gallery({ label, caption, full = false, children }) {
   const ref = useRef(null)
   const drag = useRef(null)
   const [edge, setEdge] = useState({ start: true, end: true })
@@ -37,6 +38,7 @@ export default function Gallery({ label, caption, children }) {
 
   const onPointerDown = (e) => {
     if (e.pointerType !== 'mouse' || e.button !== 0) return
+    if (e.target.closest('video')) return // leave the player's own controls (seek, volume) alone
     drag.current = { x: e.clientX, left: ref.current.scrollLeft, moved: false }
   }
   const onPointerMove = (e) => {
@@ -78,12 +80,12 @@ export default function Gallery({ label, caption, children }) {
         onPointerLeave={endDrag}
         onClickCapture={onClickCapture}
         onDragStart={(e) => e.preventDefault()}
-        className={`no-scrollbar relative flex snap-x scroll-pl-[var(--margin)] items-center gap-4 overflow-x-auto px-[var(--margin)] lg:scroll-pl-1 lg:pl-1 ${scrollable ? 'cursor-grab active:cursor-grabbing' : ''}`}
+        className={`no-scrollbar relative flex snap-x scroll-pl-[var(--margin)] gap-4 overflow-x-auto px-[var(--margin)] ${full ? 'items-start' : 'items-center lg:scroll-pl-1 lg:pl-1'} ${scrollable ? 'cursor-grab active:cursor-grabbing' : ''}`}
         data-stagger
       >
         {children}
       </ul>
-      <div className="mt-4 flex items-center justify-between gap-4 px-[var(--margin)] lg:pl-1">
+      <div className={`mt-4 flex items-center justify-between gap-4 px-[var(--margin)] ${full ? '' : 'lg:pl-1'}`}>
         <p className="t-label">{caption}</p>
         {scrollable && (
           <div className="flex shrink-0 gap-2">

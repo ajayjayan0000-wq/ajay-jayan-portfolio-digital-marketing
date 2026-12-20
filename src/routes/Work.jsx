@@ -6,10 +6,11 @@ import ClientMark from '../components/ui/ClientMark'
 import Lightbox from '../components/ui/Lightbox'
 import Gallery from '../components/ui/Gallery'
 import { ArrowBadge } from '../components/ui/Button'
-import { Img, MediaItem } from '../components/ui/Media'
+import { Img, MediaItem, VideoTile } from '../components/ui/Media'
 import ClosingCta from '../components/sections/ClosingCta'
 import { seo } from '../content/site'
 import { visibleCaseStudies as clients, roleLabels } from '../content/caseStudies'
+import { aiVideos } from '../content/aiVideos'
 import { scrollToTarget } from '../lib/motion'
 
 const num = (i) => String(i + 1).padStart(2, '0')
@@ -124,6 +125,24 @@ export default function Work() {
           </div>
         </section>
       )}
+
+      <section id="ai-videos" aria-labelledby="ai-videos-h" className="scroll-mt-4 pb-[var(--section-y)]">
+        <div className="wrap">
+          <h2 id="ai-videos-h" className="t-h2 text-center" data-reveal="lines">Videos made with AI.</h2>
+          <p className="t-lead mx-auto mt-4 max-w-[34em] text-balance text-center" data-reveal="fade">Short sample reels that each teach one idea. The shops and characters are made up.</p>
+        </div>
+        <div className="mx-auto mt-12 max-w-[96rem]">
+          <Gallery label="Videos made with AI" caption="Select a reel to play it with sound." full>
+            {aiVideos.map((v) => (
+              <li key={v.src} className="w-[min(70vw,18rem)] shrink-0 snap-start lg:w-0 lg:min-w-0 lg:flex-1">
+                <VideoTile src={v.src} poster={v.poster} alt={v.alt} width={v.width} height={v.height} className="rounded-[24px]" />
+                <p className="t-label mt-4">{v.topic}</p>
+                <h3 className="t-h3 mt-1">{v.title}</h3>
+              </li>
+            ))}
+          </Gallery>
+        </div>
+      </section>
 
       <div id="client-list">
         <ClientTabs active={active} jump={jump} />
