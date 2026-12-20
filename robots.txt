@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ajayjayan0000-wq.github.io/ajay-jayan-portfolio-digital-marketing/sitemap.xml

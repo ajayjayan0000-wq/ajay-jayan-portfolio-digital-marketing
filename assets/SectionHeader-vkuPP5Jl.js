@@ -1,0 +1,1 @@
+import{t as e}from"./react-CgavWgpr.js";var t=e();function n({label:e,title:n,id:r}){return t.jsxs(`header`,{className:`mx-auto flex max-w-[46rem] flex-col items-center text-center`,children:[e&&t.jsx(`p`,{className:`t-label`,children:e}),t.jsx(`h2`,{id:r,className:`t-h2 mt-3 w-full`,"data-reveal":`lines`,children:n})]})}export{n as t};
